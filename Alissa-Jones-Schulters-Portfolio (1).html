@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alissa Jones-Schulters — Technology, Operations, Compliance, Entertainment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17140F;
+    --ink-panel:#1E1A13;
+    --ivory:#F1ECE1;
+    --muted:#B7AC99;
+    --muted-dim:#8B8271;
+    --gold:#C89B4A;
+    --burgundy:#8A4237;
+    --line:rgba(241,236,225,0.13);
+    --line-soft:rgba(241,236,225,0.07);
+    --display:'Fraunces', serif;
+    --body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.001ms !important; transition-duration:.001ms !important;} }
+  body{background:var(--ink); color:var(--ivory); font-family:var(--body); line-height:1.6; -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+  ::selection{background:var(--gold); color:var(--ink);}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 32px;}
+  img,svg{max-width:100%;}
+
+  header{position:sticky; top:0; z-index:50; background:rgba(23,20,15,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1040px; margin:0 auto; padding:18px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .wordmark{font-family:var(--display); font-weight:600; font-size:17px; letter-spacing:0.01em;}
+  nav.links{display:flex; align-items:center; gap:24px; font-size:13px; letter-spacing:0.03em;}
+  nav.links a{text-decoration:none; color:var(--muted); transition:color .2s;}
+  nav.links a:hover{color:var(--ivory);}
+  .btn-resume{
+    border:1px solid var(--gold); color:var(--gold); padding:8px 16px; border-radius:2px;
+    text-decoration:none; font-size:12.5px; letter-spacing:0.05em; text-transform:uppercase; white-space:nowrap;
+    transition:background .2s, color .2s;
+  }
+  .btn-resume:hover{background:var(--gold); color:var(--ink);}
+  @media (max-width:820px){ nav.links a:not(.btn-resume){display:none;} }
+
+  .hero{padding:100px 0 56px;}
+  .eyebrow{font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:22px;}
+  h1{font-family:var(--display); font-weight:600; font-size:clamp(2.3rem,5vw,3.4rem); line-height:1.12; max-width:16ch; letter-spacing:-0.01em;}
+  .lede{margin-top:22px; max-width:56ch; font-size:17.5px; color:var(--muted); font-weight:400;}
+
+  .throughline{margin-top:64px; display:flex; align-items:center;}
+  .tl-seg{flex:1; display:flex; flex-direction:column; gap:12px; position:relative;}
+  .tl-seg .bar{height:2px; background:var(--line); position:relative;}
+  .tl-seg .bar::before{content:""; position:absolute; left:0; top:-3px; width:8px; height:8px; border-radius:50%; background:var(--gold);}
+  .tl-seg .bar{background:linear-gradient(90deg, var(--gold), var(--line) 40%);}
+  .tl-seg label{font-size:11.5px; letter-spacing:0.09em; text-transform:uppercase; color:var(--muted-dim);}
+  @media (max-width:600px){ .throughline{flex-wrap:wrap; gap:22px 0;} .tl-seg{flex:1 1 44%;} }
+
+  section{padding:84px 0; border-top:1px solid var(--line);}
+  .kicker{font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:14px;}
+  h2{font-family:var(--display); font-weight:600; font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-0.01em; margin-bottom:30px;}
+
+  #about p{max-width:62ch; font-size:16.5px; color:var(--ivory); opacity:0.92;}
+
+  .timeline{border-left:1px solid var(--line); padding-left:28px; display:flex; flex-direction:column; gap:34px;}
+  .t-item{position:relative;}
+  .t-item::before{content:""; position:absolute; left:-33px; top:6px; width:8px; height:8px; border-radius:50%; background:var(--gold); border:2px solid var(--ink);}
+  .t-role{font-family:var(--display); font-weight:600; font-size:18px;}
+  .t-meta{font-size:13px; color:var(--muted-dim); margin-top:3px;}
+  .t-desc{font-size:14.5px; color:var(--muted); margin-top:8px; max-width:56ch;}
+  .see-case{color:var(--gold); font-size:13px; text-decoration:none; border-bottom:1px solid rgba(200,155,74,0.4);}
+
+  .case{padding:44px 0; border-top:1px solid var(--line-soft);}
+  .case:first-of-type{border-top:none; padding-top:0;}
+  .case-head{display:flex; justify-content:space-between; align-items:baseline; gap:20px; flex-wrap:wrap; margin-bottom:8px;}
+  .case-title{font-family:var(--display); font-weight:600; font-size:clamp(1.5rem,2.6vw,2rem);}
+  .case-domain{font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--gold);}
+  .case-grid{display:grid; grid-template-columns:190px 1fr; gap:36px; margin-top:22px;}
+  @media (max-width:700px){ .case-grid{grid-template-columns:1fr;} }
+  .case-meta{display:flex; flex-direction:column; gap:16px;}
+  .meta-row label{display:block; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted-dim); margin-bottom:4px;}
+  .meta-row span{font-size:13.5px; color:var(--ivory);}
+  .meta-row .chip-list{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{font-size:11px; border:1px solid var(--line); padding:3px 8px; color:var(--muted); white-space:nowrap;}
+  .artifact-pending{font-size:12.5px; color:var(--muted-dim); font-style:italic;}
+  .case-body h4{font-size:12.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--muted-dim); margin-bottom:6px; margin-top:20px;}
+  .case-body h4:first-child{margin-top:0;}
+  .case-body p{font-size:15px; color:var(--ivory); opacity:0.92; max-width:64ch;}
+
+  .tech-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:36px;}
+  .tech-col h3{font-family:var(--display); font-size:16px; font-weight:600; margin-bottom:14px; color:var(--gold);}
+  .tech-col ul{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  .tech-col li{font-size:14px; color:var(--muted); padding-left:14px; position:relative;}
+  .tech-col li::before{content:"—"; position:absolute; left:0; color:var(--muted-dim);}
+  .certs-line{margin-top:40px; padding-top:24px; border-top:1px solid var(--line-soft); font-size:13px; color:var(--muted-dim);}
+  .certs-line strong{color:var(--muted); font-weight:500;}
+
+  #entertainment p{max-width:62ch; font-size:16px; color:var(--ivory); opacity:0.92; margin-bottom:18px;}
+  .ent-highlights{display:flex; gap:32px; flex-wrap:wrap; margin-top:26px;}
+  .ent-h{max-width:260px;}
+  .ent-h label{display:block; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:6px;}
+  .ent-h span{font-size:13.5px; color:var(--muted);}
+
+  footer{padding:90px 0 60px;}
+  .foot-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:40px;}
+  @media (max-width:700px){ .foot-grid{grid-template-columns:1fr;} }
+  footer h2{max-width:14ch;}
+  footer p{color:var(--muted); max-width:48ch; margin-bottom:26px;}
+  .contact-list{display:flex; flex-direction:column; gap:10px; font-size:14.5px;}
+  .contact-list a{text-decoration:none; border-bottom:1px solid var(--line);}
+  .foot-note{margin-top:56px; font-size:12px; color:var(--muted-dim);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="wordmark">Alissa Jones-Schulters</div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#featured-work">Featured Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#technology">Technology</a>
+      <a href="#entertainment">Entertainment</a>
+      <a href="#contact">Contact</a>
+      <a class="btn-resume" href="./Alissa-Jones-Schulters-Master-Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow">Technology · Operations · Compliance · Entertainment</div>
+    <h1>I build systems and solve operational problems across very different industries.</h1>
+    <p class="lede">I'm a technology and operations professional working at the intersection of business, compliance, and creative industries — running compliance-heavy programs day to day, and independently designing the systems those programs are missing.</p>
+
+    <div class="throughline">
+      <div class="tl-seg"><div class="bar"></div><label>Operations</label></div>
+      <div class="tl-seg"><div class="bar"></div><label>Technology</label></div>
+      <div class="tl-seg"><div class="bar"></div><label>Compliance</label></div>
+      <div class="tl-seg"><div class="bar"></div><label>Entertainment</label></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="kicker">About</div>
+    <h2>Operations background, builder's instinct.</h2>
+    <p>I'm a technology and operations professional working at the intersection of business, compliance, and creative industries. Day to day, that means administering compliance-heavy programs — currently a DHS-funded shelter program in Brooklyn, where I manage confidential records and keep the program audit-ready. Independently, I design the systems those programs don't have yet, in shelters, in music, and in civic technology. I'm completing a dual B.S./M.S. in Cybersecurity &amp; Information Assurance at Western Governors University, and I'm a member of Brooklyn Community Board 16.</p>
+  </section>
+
+  <section id="featured-work">
+    <div class="kicker">Featured Work</div>
+    <h2>What I've built, and why.</h2>
+
+    <article class="case">
+      <div class="case-head">
+        <div class="case-title">BLEU</div>
+        <div class="case-domain">Music Technology · Digital Rights · Product Strategy</div>
+      </div>
+      <div class="case-grid">
+        <div class="case-meta">
+          <div class="meta-row"><label>My Role</label><span>Founder &amp; Technology Strategist</span></div>
+          <div class="meta-row"><label>Status</label><span>Live — 200,000+ user waitlist</span></div>
+          <div class="meta-row"><label>Since</label><span>Jan 2021</span></div>
+          <div class="meta-row"><label>Skills Demonstrated</label>
+            <div class="chip-list">
+              <span class="chip">Governance</span><span class="chip">Product Strategy</span><span class="chip">Partnerships</span><span class="chip">IP Compliance</span>
+            </div>
+          </div>
+          <div class="meta-row"><label>Artifacts</label><span class="artifact-pending">Waitlist &amp; deck link — coming soon</span></div>
+        </div>
+        <div class="case-body">
+          <h4>Problem</h4>
+          <p>The creator economy — music especially — runs on infrastructure that isn't transparent or verifiable: rights registration and royalty tracking depend on opaque intermediaries.</p>
+          <h4>What I Built</h4>
+          <p>BLEU, under The Bleuprint LLC: creator-rights infrastructure covering rights registration, royalty tracking, and blockchain-based transparency, with a nonprofit enforcement arm, the Validation Rights Organization (VRO). It has since expanded into BLEU OS, a horizontal ownership-and-monetization layer aimed at industries beyond music.</p>
+          <h4>Governance &amp; Compliance</h4>
+          <p>Authored the governance frameworks and compliance policy behind the platform — digital rights management, IP compliance, and access-control methodology.</p>
+          <h4>Where It Is Today</h4>
+          <p>A 200,000+ user waitlist, with a roadmap that includes a campus ambassador network, a K-12 DOE education program, and a legislative initiative, the Digital Music Age Act. An affiliated workforce-development initiative runs technology workshops for transitional housing clients.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <div class="case-title">InCheck</div>
+        <div class="case-domain">Operations · Compliance · Product Innovation</div>
+      </div>
+      <div class="case-grid">
+        <div class="case-meta">
+          <div class="meta-row"><label>My Role</label><span>Independent designer &amp; builder</span></div>
+          <div class="meta-row"><label>Status</label><span>In development</span></div>
+          <div class="meta-row"><label>Stack</label><span>React, PWA</span></div>
+          <div class="meta-row"><label>Skills Demonstrated</label>
+            <div class="chip-list">
+              <span class="chip">Product Design</span><span class="chip">React</span><span class="chip">DHS/OTDA Compliance</span>
+            </div>
+          </div>
+          <div class="meta-row"><label>Artifacts</label><span class="artifact-pending">Prototype screens — coming soon</span></div>
+        </div>
+        <div class="case-body">
+          <h4>Problem</h4>
+          <p>Shelter and residential-care programs largely track unit rounds, curfews, and audit documentation by hand — slow, and easy to get wrong, under DHS/OTDA oversight.</p>
+          <h4>What I Built</h4>
+          <p>InCheck, a compliance and presence-verification platform for shelter and other regulated residential environments: unit run tracking, check-in/check-out, curfew and late-pass management, a supervisor dashboard, and configurable DHS-format tour report exports.</p>
+          <h4>Compliance Considerations</h4>
+          <p>Built around DHS/OTDA documentation standards, with an institutional visual system suited to government-adjacent buyers.</p>
+          <h4>Where It Is Today</h4>
+          <p>In active development, with deployment infrastructure — domain, hosting, and a waitlist — already in place.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <div class="case-title">Towed</div>
+        <div class="case-domain">Civic Technology · Mobile Application</div>
+      </div>
+      <div class="case-grid">
+        <div class="case-meta">
+          <div class="meta-row"><label>My Role</label><span>Solo founder &amp; builder</span></div>
+          <div class="meta-row"><label>Status</label><span>Live</span></div>
+          <div class="meta-row"><label>Stack</label><span>React Native/Expo, FastAPI, Firebase</span></div>
+          <div class="meta-row"><label>Skills Demonstrated</label>
+            <div class="chip-list">
+              <span class="chip">Mobile Dev</span><span class="chip">Data Integration</span><span class="chip">UX Design</span>
+            </div>
+          </div>
+          <div class="meta-row"><label>Artifacts</label><span class="artifact-pending">App screenshots — coming soon</span></div>
+        </div>
+        <div class="case-body">
+          <h4>Problem</h4>
+          <p>NYC drivers lose time and money to unpredictable towing and street-cleaning enforcement.</p>
+          <h4>What I Built</h4>
+          <p>Towed, a parking survival app that turns NYC DOT open data into real-time tow-risk scoring and street-cleaning alerts, with Mapbox-based mapping and a loss-aversion approach to the UX.</p>
+          <h4>Where It Is Today</h4>
+          <p>Live, built and shipped solo. Formed as its own LLC (Towed, LLC) for clean legal separation from other ventures.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="case-head">
+        <div class="case-title">DeedShield</div>
+        <div class="case-domain">Civic Technology · Fraud Prevention</div>
+      </div>
+      <div class="case-grid">
+        <div class="case-meta">
+          <div class="meta-row"><label>My Role</label><span>Independent designer &amp; builder</span></div>
+          <div class="meta-row"><label>Status</label><span>Concept — government pitch</span></div>
+          <div class="meta-row"><label>Data</label><span>NYC ACRIS public records</span></div>
+          <div class="meta-row"><label>Skills Demonstrated</label>
+            <div class="chip-list">
+              <span class="chip">Public Records Analysis</span><span class="chip">Risk Scoring</span><span class="chip">Civic Policy</span>
+            </div>
+          </div>
+          <div class="meta-row"><label>Artifacts</label><span class="artifact-pending">Concept deck — coming soon</span></div>
+        </div>
+        <div class="case-body">
+          <h4>Problem</h4>
+          <p>Deed theft is a persistent risk for NYC homeowners, with few accessible tools to catch it early.</p>
+          <h4>What I Built</h4>
+          <p>DeedShield, a deed-theft prevention concept built on NYC ACRIS public property records — property monitoring, risk scoring, and an "Owner Lock" concept to flag and slow unauthorized transfers.</p>
+          <h4>Where It Is Today</h4>
+          <p>Kept as a standalone concept for a government contracting pitch, deliberately separate from BLEU.</p>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <section id="experience">
+    <div class="kicker">Experience</div>
+    <h2>Where the operations work has happened.</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <div class="t-role">Administrative Assistant</div>
+        <div class="t-meta">Samaritan Daytop Village — DHS-Funded Programs, Brooklyn, NY · Dec 2024 – Present</div>
+        <div class="t-desc">Daily unit-round operations for a DHS-funded shelter program: case records, intake coordination, and OTDA compliance documentation kept audit- and inspection-ready.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-role">Executive Assistant, School of Business</div>
+        <div class="t-meta">Long Island University, Brooklyn, NY · Jul 2022 – Dec 2023</div>
+        <div class="t-desc">Executive-level support to dean-level leadership and 50+ faculty. Served as Head of Events and took part in the Bloomberg Trading Lab initiative for students.</div>
+      </div>
+      <div class="t-item">
+        <div class="t-role">Marketing Intern</div>
+        <div class="t-meta">Roc Nation: Equity Distribution, New York, NY · Aug 2019 – Dec 2019</div>
+        <div class="t-desc">Managed playlist placements for the EQ Distro roster, including the label's NFL playlist partnership across Spotify, Apple Music, Deezer, and TIDAL. More in <a class="see-case" href="#entertainment">Entertainment</a> below.</div>
+      </div>
+    </div>
+    <p style="margin-top:28px; font-size:13.5px; color:var(--muted-dim);">Independent ventures — BLEU, InCheck, Towed, DeedShield — are covered in <a class="see-case" href="#featured-work">Featured Work</a> above.</p>
+  </section>
+
+  <section id="technology">
+    <div class="kicker">Technology &amp; Governance</div>
+    <h2>What the certifications translate to.</h2>
+    <div class="tech-grid">
+      <div class="tech-col">
+        <h3>Risk &amp; Governance</h3>
+        <ul>
+          <li>Risk assessment &amp; threat modeling</li>
+          <li>Access-control methodology</li>
+          <li>IP &amp; digital-rights compliance</li>
+          <li>DHS/OTDA regulatory reporting</li>
+        </ul>
+      </div>
+      <div class="tech-col">
+        <h3>Compliance Operations</h3>
+        <ul>
+          <li>Confidential records management</li>
+          <li>Audit &amp; inspection readiness</li>
+          <li>Case documentation systems</li>
+        </ul>
+      </div>
+      <div class="tech-col">
+        <h3>Technology</h3>
+        <ul>
+          <li>Python, SQL, Git</li>
+          <li>JavaScript / React</li>
+          <li>CARES, Avatar, PeopleSoft</li>
+        </ul>
+      </div>
+    </div>
+    <div class="certs-line"><strong>Certifications:</strong> CompTIA Security+, CySA+, PenTest+, Network+, A+, Project+ · (ISC)² Associate — CCSP, SSCP · ITIL Foundation</div>
+  </section>
+
+  <section id="entertainment">
+    <div class="kicker">Entertainment</div>
+    <h2>The other throughline.</h2>
+    <p>Alongside operations and technology work, entertainment has been a constant. As a Marketing Intern on Roc Nation's Equity Distribution (EQ Distro) team, I managed playlist placements for the label's artist roster and ran day-to-day content for EQ Distro's Instagram, Twitter, and YouTube channels, alongside event production and brand partnerships. Earlier, at Long Island University's School of Business, I served as Head of Events and took part in the Bloomberg Trading Lab initiative for students.</p>
+    <div class="ent-highlights">
+      <div class="ent-h"><label>Roc Nation — EQ Distro</label><span>Playlist placements, including the label's NFL playlist partnership across Spotify, Apple Music, Deezer, and TIDAL; event production (EQ Front Row, EQ Live x Made In America); and a creative partnership with Collective Arts Brewing</span></div>
+      <div class="ent-h"><label>Long Island University</label><span>Head of Events; Bloomberg Trading Lab initiative</span></div>
+      <div class="ent-h"><label>BLEU</label><span>Rights &amp; royalty infrastructure for music creators</span></div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="foot-grid">
+      <div>
+        <h2>Let's talk about what needs building.</h2>
+        <p>Based in Brooklyn, NY. Member of Brooklyn Community Board 16. Completing a dual B.S./M.S. in Cybersecurity &amp; Information Assurance at Western Governors University, expected December 2026.</p>
+        <a class="btn-resume" href="./Alissa-Jones-Schulters-Master-Resume.pdf">Download Résumé</a>
+      </div>
+      <div class="contact-list">
+        <span>Brooklyn, NY</span>
+        <a href="mailto:AlissaJonesSchulters@outlook.com">AlissaJonesSchulters@outlook.com</a>
+        <a href="#" class="artifact-pending" style="border-bottom:none;">LinkedIn — add your profile URL</a>
+      </div>
+    </div>
+    <div class="foot-note">© 2026 Alissa Jones-Schulters</div>
+  </footer>
+
+</div>
+</body>
+</html>
